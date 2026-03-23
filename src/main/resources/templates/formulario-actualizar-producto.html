@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Productos - Actualizar</title>
+</head>
+<body>
+<h2>Productos - Actualizar</h2>
+<a th:href="@{/productos}">Regresar</a>
+
+<form th:action="@{/productos/actualizar}" th:object="${producto}" method="post" style="margin-top: 20px;">
+    <input type="hidden" th:field="*{id}"/>
+    <p>Nombre:<br>
+        <input type="text" th:field="*{nombre}" required/>
+    </p>
+    <p>Precio:<br>
+        <input type="number" step="0.01" th:field="*{precio}" required/>
+    </p>
+    <p>Categoria:<br>
+        <select th:field="*{categoria}">
+            <option th:each="cat : ${categorias}" th:value="${cat.nombre}" th:text="${cat.nombre}"></option>
+        </select>
+    </p>
+    <button type="submit">Actualizar</button>
+</form>
+</body>
+</html>

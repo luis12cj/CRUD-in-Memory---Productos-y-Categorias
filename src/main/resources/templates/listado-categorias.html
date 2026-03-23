@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categorias</title>
+</head>
+<body>
+<h2>Categorias</h2>
+<a th:href="@{/}">Regresar</a> | <a th:href="@{/categorias/agregar}">Agregar Categoria</a>
+
+<table border="1" style="margin-top: 20px; text-align: left;">
+    <tr>
+        <th>id</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+    </tr>
+    <tr th:each="categoria : ${categorias}">
+        <td th:text="${categoria.id}"></td>
+        <td th:text="${categoria.nombre}"></td>
+        <td>
+            <a th:href="@{/categorias/actualizar/{id}(id=${categoria.id})}">Actualizar</a>
+            <a th:href="@{/categorias/eliminar/{id}(id=${categoria.id})}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categorias - Eliminar</title>
+</head>
+<body>
+<h2>Categorias - Eliminar</h2>
+<a th:href="@{/categorias}">Regresar</a>
+
+<div style="margin-top: 20px;">
+    <p>Nombre:<br>
+        <input type="text" th:value="${categoria.nombre}" disabled/>
+    </p>
+    <p>Descripcion:<br>
+        <textarea rows="4" cols="40" th:text="${categoria.descripcion}" disabled></textarea>
+    </p>
+
+    <form th:action="@{/categorias/borrar/{id}(id=${categoria.id})}" method="post" style="margin-top: 15px;">
+        <button type="submit">Eliminar</button>
+    </form>
+</div>
+</body>
+</html>
